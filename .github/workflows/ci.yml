@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      db:
+        image: pgvector/pgvector:0.8.1-pg17
+        env:
+          POSTGRES_DB: opspilot_test
+          POSTGRES_USER: opspilot
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U opspilot -d opspilot_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-test.lock.txt
+      - run: python manage.py check
+        env:
+          DJANGO_SECRET_KEY: ci-only-not-a-secret
+          DATABASE_URL: postgresql://opspilot:ci-only-password@localhost:5432/opspilot_test
+      - run: python manage.py makemigrations --check --dry-run
+        env:
+          DJANGO_SECRET_KEY: ci-only-not-a-secret
+          DATABASE_URL: postgresql://opspilot:ci-only-password@localhost:5432/opspilot_test
+      - run: pytest -q
+        env:
+          DJANGO_SECRET_KEY: ci-only-not-a-secret
+          DATABASE_URL: postgresql://opspilot:ci-only-password@localhost:5432/opspilot_test
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

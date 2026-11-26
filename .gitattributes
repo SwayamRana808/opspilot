@@ -1,0 +1,14 @@
+# Normalize text files to LF in the repository and in checkouts, so Dockerfiles,
+# shell commands and fixtures behave identically on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Binary fixtures and assets must never be line-ending converted.
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.sqlite3 binary

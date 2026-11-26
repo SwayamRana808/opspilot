@@ -1,0 +1,180 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 775 >>
+stream
+BT
+/F1 15 Tf
+50 742 Td
+(Northstar Payments - Settlement Processing) Tj
+/F1 10 Tf
+0 -28 Td
+(Policy ID NP-SET-014 | Fictional synthetic procedure | Effective 2026-01-01) Tj
+0 -28 Td
+(Standard settlement batches are submitted on business days. A payment batch) Tj
+0 -28 Td
+(submitted before 14:00 Eastern Time enters same-day processing and is expected) Tj
+0 -28 Td
+(to reach the recipient bank by 17:00 Eastern Time on the next business day.) Tj
+0 -28 Td
+(A batch submitted at or after 14:00 Eastern Time is expected by the end of the) Tj
+0 -28 Td
+(second following business day. Weekends and US bank holidays do not count as) Tj
+0 -28 Td
+(business days. These are target timelines, not a guarantee of bank availability.) Tj
+0 -28 Td
+(Synthetic test source - page 1 of 5) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 824 >>
+stream
+BT
+/F1 15 Tf
+50 742 Td
+(Northstar Payments - Failed Payout Retries) Tj
+/F1 10 Tf
+0 -28 Td
+(Policy ID NP-PAY-022 | Fictional synthetic procedure | Effective 2026-01-01) Tj
+0 -28 Td
+(For a transient network timeout or bank gateway timeout, retry the payout after) Tj
+0 -28 Td
+(30 minutes, then after 2 hours, then after 24 hours. These are three retries) Tj
+0 -28 Td
+(after the initial attempt. Keep the original idempotency key for every retry.) Tj
+0 -28 Td
+(Do not retry a permanent bank decline or an invalid account number. Mark that) Tj
+0 -28 Td
+(payout Needs Attention and request corrected bank details from the merchant.) Tj
+0 -28 Td
+(After the third retry fails, stop automated attempts and assign the case to) Tj
+0 -28 Td
+(Payout Operations for manual review.) Tj
+0 -28 Td
+(Synthetic test source - page 2 of 5) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 766 >>
+stream
+BT
+/F1 15 Tf
+50 742 Td
+(Northstar Payments - Daily Reconciliation) Tj
+/F1 10 Tf
+0 -28 Td
+(Policy ID NP-REC-031 | Fictional synthetic procedure | Effective 2026-01-01) Tj
+0 -28 Td
+(Complete reconciliation by 09:00 Eastern Time each business day. Compare the) Tj
+0 -28 Td
+(processor settlement report, the internal payment ledger, and the bank statement.) Tj
+0 -28 Td
+(Match transaction IDs and gross amount, fees, and net amount. Classify every) Tj
+0 -28 Td
+(unmatched transaction or amount mismatch as a variance and record its amount) Tj
+0 -28 Td
+(and reason in the reconciliation log. A second reviewer initials the completed) Tj
+0 -28 Td
+(log. Never alter source processor or bank records to force a match.) Tj
+0 -28 Td
+(Synthetic test source - page 3 of 5) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 761 >>
+stream
+BT
+/F1 15 Tf
+50 742 Td
+(Northstar Payments - Escalation Rules) Tj
+/F1 10 Tf
+0 -28 Td
+(Policy ID NP-ESC-008 | Fictional synthetic procedure | Effective 2026-01-01) Tj
+0 -28 Td
+(Escalate a payout that has not reached the recipient bank by the end of the) Tj
+0 -28 Td
+(second business day. Also escalate an absolute reconciliation variance greater) Tj
+0 -28 Td
+(than $25, or any variance still unresolved after one business day. A possible) Tj
+0 -28 Td
+(duplicate debit or suspected unauthorized payout is an immediate escalation,) Tj
+0 -28 Td
+(regardless of amount or age. Contact the Payout Operations on-call lead within) Tj
+0 -28 Td
+(15 minutes for an immediate escalation and create an incident record.) Tj
+0 -28 Td
+(Synthetic test source - page 4 of 5) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 571 >>
+stream
+BT
+/F1 15 Tf
+50 742 Td
+(Northstar Payments - Office Supplies \(Unrelated\)) Tj
+/F1 10 Tf
+0 -28 Td
+(Fictional synthetic office procedure; unrelated to payment processing.) Tj
+0 -28 Td
+(Submit stationery requests by Wednesday at 12:00 local office time.) Tj
+0 -28 Td
+(Facilities reviews requests every Thursday. Standard requests ship within) Tj
+0 -28 Td
+(five office days. This procedure contains no settlement, payout, ledger, or) Tj
+0 -28 Td
+(reconciliation rules and must not be used to answer payment questions.) Tj
+0 -28 Td
+(Synthetic test source - page 5 of 5) Tj
+ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000147 00000 n 
+0000000217 00000 n 
+0000000343 00000 n 
+0000001169 00000 n 
+0000001295 00000 n 
+0000002170 00000 n 
+0000002296 00000 n 
+0000003113 00000 n 
+0000003241 00000 n 
+0000004054 00000 n 
+0000004182 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+4805
+%%EOF

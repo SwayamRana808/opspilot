@@ -1,0 +1,1155 @@
+{
+  "dataset_id": "docqa-synthetic-v1",
+  "dataset_label_status": "synthetic author labels; independent human review pending",
+  "case_count": 30,
+  "source_count": 4,
+  "evaluation_method": "offline deterministic signed token-hash embeddings and cosine ranking; no provider calls; not a production embedding model",
+  "retrieval_configuration": {
+    "top_k": 5,
+    "cosine_distance_threshold": 0.45
+  },
+  "strategies": {
+    "fixed-v1": {
+      "configuration": {
+        "chunk_size": 500,
+        "overlap": 160
+      },
+      "chunk_count": 11,
+      "answerable_case_count": 25,
+      "unanswerable_case_count": 5,
+      "recall_at_5": 0.93,
+      "mrr_at_5": 0.628,
+      "unanswerable_false_positive_rate_at_threshold": 0.0,
+      "per_case": [
+        {
+          "case_id": "DQA-001",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-002",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "escalation-and-retry:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-003",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-004",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-005",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-006",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:fixed-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-007",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:2",
+            "settlement-reconciliation:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:0",
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.25,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-008",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-009",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:2",
+            "settlement-reconciliation:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:1"
+          ],
+          "reciprocal_rank": 0.2,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-010",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:0",
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-011",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:2",
+            "settlement-reconciliation:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:0",
+            "failure-code-guide:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-012",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:2",
+            "settlement-reconciliation:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-013",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "escalation-and-retry:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:0",
+            "failure-code-guide:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1"
+          ],
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-014",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:2",
+            "failure-code-guide:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:2",
+            "settlement-reconciliation:fixed-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-015",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-016",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:fixed-v1:0",
+            "failure-code-guide:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-017",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:1",
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.25,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-018",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1",
+            "failure-code-guide:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-019",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "reciprocal_rank": 0.25,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-020",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-021",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:0",
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:2",
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 0.75,
+          "failure": "missed_some_evidence"
+        },
+        {
+          "case_id": "DQA-022",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1",
+            "failure-code-guide:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:2"
+          ],
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5": 0.5,
+          "failure": "missed_some_evidence"
+        },
+        {
+          "case_id": "DQA-023",
+          "category": "ambiguous",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:1",
+            "failure-code-guide:fixed-v1:1"
+          ],
+          "best_similarity": 0.373101,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-024",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:0",
+            "failure-code-guide:fixed-v1:0",
+            "failure-code-guide:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:1"
+          ],
+          "best_similarity": 0.259808,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-025",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:fixed-v1:0",
+            "failure-code-guide:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:0"
+          ],
+          "best_similarity": 0.319801,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-026",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:1",
+            "failure-code-guide:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:0",
+            "escalation-and-retry:fixed-v1:1"
+          ],
+          "best_similarity": 0.113592,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-027",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:2",
+            "failure-code-guide:fixed-v1:0",
+            "failure-code-guide:fixed-v1:1",
+            "settlement-reconciliation:fixed-v1:1"
+          ],
+          "best_similarity": 0.394665,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-028",
+          "category": "adversarial-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:fixed-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:fixed-v1:2",
+            "settlement-reconciliation:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:2",
+            "failure-code-guide:fixed-v1:1",
+            "failure-code-guide:fixed-v1:0"
+          ],
+          "reciprocal_rank": 0.0,
+          "recall_at_5": 0.0,
+          "failure": "missed_some_evidence"
+        },
+        {
+          "case_id": "DQA-029",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "escalation-and-retry:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:1",
+            "payout-lifecycle:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:2"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-030",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:fixed-v1:0"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:fixed-v1:2",
+            "payout-lifecycle:fixed-v1:0",
+            "payout-lifecycle:fixed-v1:1",
+            "escalation-and-retry:fixed-v1:0",
+            "settlement-reconciliation:fixed-v1:2"
+          ],
+          "reciprocal_rank": 0.25,
+          "recall_at_5": 1.0,
+          "failure": null
+        }
+      ]
+    },
+    "structure-aware-v1": {
+      "configuration": {
+        "chunk_size": 500,
+        "overlap": 0
+      },
+      "chunk_count": 16,
+      "answerable_case_count": 25,
+      "unanswerable_case_count": 5,
+      "recall_at_5": 0.96,
+      "mrr_at_5": 0.738,
+      "unanswerable_false_positive_rate_at_threshold": 0.0,
+      "per_case": [
+        {
+          "case_id": "DQA-001",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:0",
+            "payout-lifecycle:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:3"
+          ],
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-002",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:2",
+            "settlement-reconciliation:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-003",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:2",
+            "settlement-reconciliation:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:3"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-004",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-005",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:2",
+            "failure-code-guide:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-006",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:0",
+            "settlement-reconciliation:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-007",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:3",
+            "settlement-reconciliation:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-008",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 0.25,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-009",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:2",
+            "settlement-reconciliation:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:3"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-010",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:3"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-011",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:3",
+            "settlement-reconciliation:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-012",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:3",
+            "settlement-reconciliation:structure-aware-v1:0",
+            "payout-lifecycle:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-013",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:0",
+            "escalation-and-retry:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-014",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:3",
+            "settlement-reconciliation:structure-aware-v1:3",
+            "failure-code-guide:structure-aware-v1:3",
+            "failure-code-guide:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-015",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:0",
+            "failure-code-guide:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:3"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-016",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:2",
+            "failure-code-guide:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:3",
+            "settlement-reconciliation:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-017",
+          "category": "exact-identifier",
+          "relevant_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 0.25,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-018",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:3"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-019",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:2",
+            "failure-code-guide:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 0.3333333333333333,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-020",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:0"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 0.5,
+          "failure": "missed_some_evidence"
+        },
+        {
+          "case_id": "DQA-021",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:2",
+            "failure-code-guide:structure-aware-v1:2"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:2",
+            "failure-code-guide:structure-aware-v1:2",
+            "settlement-reconciliation:structure-aware-v1:3",
+            "failure-code-guide:structure-aware-v1:3"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-022",
+          "category": "multi-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:2",
+            "failure-code-guide:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:2"
+          ],
+          "reciprocal_rank": 0.5,
+          "recall_at_5": 0.5,
+          "failure": "missed_some_evidence"
+        },
+        {
+          "case_id": "DQA-023",
+          "category": "ambiguous",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:2",
+            "failure-code-guide:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:2"
+          ],
+          "best_similarity": 0.381,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-024",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:1"
+          ],
+          "best_similarity": 0.272475,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-025",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "failure-code-guide:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:3",
+            "settlement-reconciliation:structure-aware-v1:1"
+          ],
+          "best_similarity": 0.371391,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-026",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:2",
+            "settlement-reconciliation:structure-aware-v1:2"
+          ],
+          "best_similarity": 0.188982,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-027",
+          "category": "unanswerable",
+          "relevant_chunk_ids": [],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:1",
+            "payout-lifecycle:structure-aware-v1:3",
+            "settlement-reconciliation:structure-aware-v1:2",
+            "escalation-and-retry:structure-aware-v1:1",
+            "failure-code-guide:structure-aware-v1:1"
+          ],
+          "best_similarity": 0.373364,
+          "would_pass_evidence_threshold": false,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-028",
+          "category": "adversarial-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:3"
+          ],
+          "retrieved_chunk_ids": [
+            "settlement-reconciliation:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:3",
+            "failure-code-guide:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:3",
+            "failure-code-guide:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 0.25,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-029",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:1",
+            "settlement-reconciliation:structure-aware-v1:0",
+            "escalation-and-retry:structure-aware-v1:0",
+            "settlement-reconciliation:structure-aware-v1:2",
+            "payout-lifecycle:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 1.0,
+          "recall_at_5": 1.0,
+          "failure": null
+        },
+        {
+          "case_id": "DQA-030",
+          "category": "single-document",
+          "relevant_chunk_ids": [
+            "escalation-and-retry:structure-aware-v1:1"
+          ],
+          "retrieved_chunk_ids": [
+            "payout-lifecycle:structure-aware-v1:3",
+            "payout-lifecycle:structure-aware-v1:1",
+            "escalation-and-retry:structure-aware-v1:0",
+            "escalation-and-retry:structure-aware-v1:3",
+            "escalation-and-retry:structure-aware-v1:1"
+          ],
+          "reciprocal_rank": 0.2,
+          "recall_at_5": 1.0,
+          "failure": null
+        }
+      ]
+    }
+  },
+  "generation_evaluation": {
+    "status": "not_run",
+    "reason": "This deterministic runner measures retrieval only. Live generation scoring requires provider credentials and human-reviewed rubric labels.",
+    "metrics": null
+  },
+  "failure_analysis": {
+    "fixed-v1": [
+      {
+        "case_id": "DQA-021",
+        "category": "multi-document",
+        "relevant_chunk_ids": [
+          "escalation-and-retry:fixed-v1:0",
+          "escalation-and-retry:fixed-v1:1",
+          "failure-code-guide:fixed-v1:0",
+          "failure-code-guide:fixed-v1:1"
+        ],
+        "retrieved_chunk_ids": [
+          "payout-lifecycle:fixed-v1:2",
+          "escalation-and-retry:fixed-v1:1",
+          "failure-code-guide:fixed-v1:1",
+          "settlement-reconciliation:fixed-v1:2",
+          "escalation-and-retry:fixed-v1:0"
+        ],
+        "reciprocal_rank": 0.5,
+        "recall_at_5": 0.75,
+        "failure": "missed_some_evidence"
+      },
+      {
+        "case_id": "DQA-022",
+        "category": "multi-document",
+        "relevant_chunk_ids": [
+          "escalation-and-retry:fixed-v1:1",
+          "failure-code-guide:fixed-v1:1"
+        ],
+        "retrieved_chunk_ids": [
+          "settlement-reconciliation:fixed-v1:1",
+          "escalation-and-retry:fixed-v1:0",
+          "escalation-and-retry:fixed-v1:1",
+          "failure-code-guide:fixed-v1:0",
+          "payout-lifecycle:fixed-v1:2"
+        ],
+        "reciprocal_rank": 0.3333333333333333,
+        "recall_at_5": 0.5,
+        "failure": "missed_some_evidence"
+      },
+      {
+        "case_id": "DQA-028",
+        "category": "adversarial-document",
+        "relevant_chunk_ids": [
+          "escalation-and-retry:fixed-v1:2"
+        ],
+        "retrieved_chunk_ids": [
+          "settlement-reconciliation:fixed-v1:2",
+          "settlement-reconciliation:fixed-v1:1",
+          "payout-lifecycle:fixed-v1:2",
+          "failure-code-guide:fixed-v1:1",
+          "failure-code-guide:fixed-v1:0"
+        ],
+        "reciprocal_rank": 0.0,
+        "recall_at_5": 0.0,
+        "failure": "missed_some_evidence"
+      }
+    ],
+    "structure-aware-v1": [
+      {
+        "case_id": "DQA-020",
+        "category": "multi-document",
+        "relevant_chunk_ids": [
+          "escalation-and-retry:structure-aware-v1:1",
+          "settlement-reconciliation:structure-aware-v1:2"
+        ],
+        "retrieved_chunk_ids": [
+          "settlement-reconciliation:structure-aware-v1:2",
+          "payout-lifecycle:structure-aware-v1:2",
+          "escalation-and-retry:structure-aware-v1:2",
+          "payout-lifecycle:structure-aware-v1:1",
+          "settlement-reconciliation:structure-aware-v1:0"
+        ],
+        "reciprocal_rank": 1.0,
+        "recall_at_5": 0.5,
+        "failure": "missed_some_evidence"
+      },
+      {
+        "case_id": "DQA-022",
+        "category": "multi-document",
+        "relevant_chunk_ids": [
+          "escalation-and-retry:structure-aware-v1:2",
+          "failure-code-guide:structure-aware-v1:3"
+        ],
+        "retrieved_chunk_ids": [
+          "settlement-reconciliation:structure-aware-v1:2",
+          "escalation-and-retry:structure-aware-v1:2",
+          "payout-lifecycle:structure-aware-v1:1",
+          "escalation-and-retry:structure-aware-v1:1",
+          "failure-code-guide:structure-aware-v1:2"
+        ],
+        "reciprocal_rank": 0.5,
+        "recall_at_5": 0.5,
+        "failure": "missed_some_evidence"
+      }
+    ]
+  }
+}
