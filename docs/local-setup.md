@@ -20,7 +20,7 @@ Node.js and Python are **not** required on the host: builds and tests run in con
 ## 1. Clone and configure
 
 ```bash
-git clone https://github.com/<your-account>/opspilot.git
+git clone https://github.com/SwayamRana808/opspilot.git
 cd opspilot
 cp .env.example .env            # PowerShell: Copy-Item .env.example .env
 ```
