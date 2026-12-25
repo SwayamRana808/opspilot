@@ -4,7 +4,9 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db import connection
 from django.test import TestCase, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from rest_framework.test import APIClient
 
@@ -100,6 +102,14 @@ class DocQATestCase(TestCase):
         self.assertNotIn(old_chunk.id, result_ids)
         self.assertNotIn(foreign_chunk.id, result_ids)
 
+    def test_retrieval_puts_the_closest_chunk_first(self):
+        chunks = [self.make_indexed_document()[2] for _ in range(2)]
+        far, near = sorted(chunks, key=lambda chunk: chunk.id)
+        far.embedding = [0.6, 0.8] + [0.0] * 1534
+        far.save()
+        results, _ = retrieve(workspace_id=self.workspace.id, query_vector=[1.0] + [0.0] * 1535)
+        self.assertEqual([item.chunk.id for item in results], [near.id, far.id])
+
     def test_citations_are_exactly_limited_to_retrieved_evidence(self):
         _, _, chunk = self.make_indexed_document()
         provider = FakeProvider(citation_mode="invalid")
@@ -140,6 +150,56 @@ class DocQATestCase(TestCase):
         self.client.force_authenticate(self.other_user)
         cross_workspace = self.client.get(reverse("conversation-detail", kwargs={"conversation_id": conversation.id}))
         self.assertEqual(cross_workspace.status_code, 404)
+
+    def ask(self, conversation, question):
+        with patch("apps.assistant.views.get_provider", return_value=FakeProvider()):
+            response = self.client.post(
+                reverse("conversation-ask", kwargs={"conversation_id": conversation.id}), {"question": question}, format="json",
+            )
+        self.assertEqual(response.status_code, 200, response.data)
+
+    def list_conversations(self):
+        response = self.client.get(reverse("conversations", kwargs={"slug": self.workspace.slug}))
+        self.assertEqual(response.status_code, 200)
+        return response.data
+
+    def test_new_question_moves_its_conversation_to_the_top_of_the_list(self):
+        self.make_indexed_document()
+        older = Conversation.objects.create(user=self.user, workspace=self.workspace, title="Older")
+        newer = Conversation.objects.create(user=self.user, workspace=self.workspace, title="Newer")
+        self.assertEqual([row["id"] for row in self.list_conversations()], [str(newer.id), str(older.id)])
+        self.ask(older, "How are settlement reports handled?")
+        self.assertEqual([row["id"] for row in self.list_conversations()], [str(older.id), str(newer.id)])
+        older.refresh_from_db()
+        self.assertEqual(older.title, "Older")
+
+    def test_conversation_list_shows_last_message_without_a_query_per_conversation(self):
+        for number in range(3):
+            conversation = Conversation.objects.create(user=self.user, workspace=self.workspace, title=f"Chat {number}")
+            Message.objects.create(conversation=conversation, role=Message.Role.USER, content=f"Question {number}")
+            Message.objects.create(conversation=conversation, role=Message.Role.ASSISTANT, content=f"Answer {number}")
+        Conversation.objects.create(user=self.user, workspace=self.workspace, title="Empty")
+        with CaptureQueriesContext(connection) as few:
+            rows = self.list_conversations()
+        self.assertEqual(
+            {row["title"]: row["last_message"] for row in rows},
+            {"Chat 0": "Answer 0", "Chat 1": "Answer 1", "Chat 2": "Answer 2", "Empty": ""},
+        )
+        for number in range(5):
+            Conversation.objects.create(user=self.user, workspace=self.workspace, title=f"More {number}")
+        with CaptureQueriesContext(connection) as many:
+            self.list_conversations()
+        self.assertEqual(len(many), len(few))
+
+    def test_long_first_question_is_shortened_with_dots_in_the_title(self):
+        self.make_indexed_document()
+        for length in (157, 158, 160, 161, 2000):
+            with self.subTest(length=length):
+                conversation = Conversation.objects.create(user=self.user, workspace=self.workspace)
+                question = "q" * length
+                self.ask(conversation, question)
+                conversation.refresh_from_db()
+                self.assertEqual(conversation.title, question if length <= 160 else "q" * 157 + "...")
 
     def test_unauthenticated_user_cannot_open_document_chat(self):
         conversation = Conversation.objects.create(user=self.user, workspace=self.workspace)

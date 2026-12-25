@@ -26,7 +26,7 @@ For example, set `DEMO_USER_EMAIL` and `DEMO_USER_PASSWORD` in the local `.env` 
 | `POST /api/workspaces/{slug}/documents/` | Workspace member + CSRF | Multipart upload with `file` and optional `title`; returns `202` and queued job/version IDs. |
 | `GET /api/documents/{document_id}/` | Workspace member | Read a workspace-scoped document and its version history. |
 | `POST /api/documents/{document_id}/versions/` | Workspace member + CSRF | Upload a new version without changing the active version immediately. |
-| `POST /api/documents/{document_id}/retry/` | Workspace member + CSRF | Retry a failed/queued ingestion job. |
+| `POST /api/documents/{document_id}/retry/` | Workspace member + CSRF | Retry a failed or queued ingestion job, or one that has been processing for 10 minutes or more (its worker was killed). Otherwise 409. |
 | `POST /api/documents/{document_id}/reprocess/` | Workspace member + CSRF | Create a new version from the active file and queue a fresh index. |
 | `DELETE /api/documents/{document_id}/` | Workspace member + CSRF | Delete document rows and stored version files. |
 

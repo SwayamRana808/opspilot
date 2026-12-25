@@ -106,8 +106,10 @@ docker compose exec frontend npm run lint
 docker compose exec frontend npm run typecheck
 ```
 
-With Node.js 22 installed on the host, the same scripts can be run from `frontend/`
-after `npm ci`. `npm run build` creates a production build.
+With Node.js 22.13 or newer installed on the host, the same scripts can be run from
+`frontend/` after `npm ci`. With an older version, `npm ci` warns `EBADENGINE` and the
+page can answer with HTTP 500. The Docker image brings its own Node.js, so this does not
+affect the Compose setup. `npm run build` creates a production build.
 
 ## 6. Logs
 

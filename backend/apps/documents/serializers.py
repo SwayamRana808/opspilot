@@ -17,10 +17,11 @@ class DocumentUploadSerializer(serializers.Serializer):
 class DocumentVersionSerializer(serializers.ModelSerializer):
     job_status = serializers.CharField(source="ingestion_job.status", read_only=True)
     error_code = serializers.CharField(source="ingestion_job.error_code", read_only=True)
+    can_retry = serializers.BooleanField(source="ingestion_job.can_retry", read_only=True)
 
     class Meta:
         model = DocumentVersion
-        fields = ("id", "number", "original_filename", "size_bytes", "mime_type", "status", "job_status", "error_code", "created_at", "indexed_at")
+        fields = ("id", "number", "original_filename", "size_bytes", "mime_type", "status", "job_status", "error_code", "can_retry", "created_at", "indexed_at")
 
 
 class DocumentSerializer(serializers.ModelSerializer):

@@ -97,8 +97,8 @@ class DocumentRetryView(APIView):
         if not version:
             return Response({"detail": "Document has no version."}, status=status.HTTP_409_CONFLICT)
         job = IngestionJob.objects.get(version=version)
-        if job.status not in {IngestionJob.Status.FAILED, IngestionJob.Status.QUEUED}:
-            return Response({"detail": "Only failed or queued ingestion jobs can be retried."}, status=status.HTTP_409_CONFLICT)
+        if not job.can_retry:
+            return Response({"detail": "Only failed, queued or stalled ingestion jobs can be retried."}, status=status.HTTP_409_CONFLICT)
         enqueue_retry(job)
         return Response({"job_id": str(job.id), "status": "queued"}, status=status.HTTP_202_ACCEPTED)
 

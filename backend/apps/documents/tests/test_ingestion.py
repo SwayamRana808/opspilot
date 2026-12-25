@@ -1,5 +1,6 @@
 import hashlib
 import tempfile
+from datetime import timedelta
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -7,6 +8,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import DatabaseError, IntegrityError, transaction
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.documents.models import Chunk, Document, DocumentVersion, IngestionJob
@@ -180,6 +182,35 @@ class DocumentUploadAPITests(DocumentTestCase):
         self.assertEqual(response.status_code, 204)
         self.assertFalse(storage.exists(stored_name))
         self.assertFalse(Document.objects.filter(id=document.id).exists())
+
+    def test_retry_is_refused_while_a_worker_is_processing(self):
+        document, _, job = self.make_version()
+        IngestionJob.objects.filter(id=job.id).update(
+            status=IngestionJob.Status.PROCESSING, started_at=timezone.now() - timedelta(minutes=9))
+        with patch("apps.documents.services.process_document_version.delay") as delay:
+            with self.captureOnCommitCallbacks(execute=True):
+                response = self.client.post(reverse("document-retry", kwargs={"document_id": document.id}))
+        self.assertEqual(response.status_code, 409)
+        delay.assert_not_called()
+        detail = self.client.get(reverse("document-detail", kwargs={"document_id": document.id}))
+        self.assertFalse(detail.data["latest_version"]["can_retry"])
+
+    def test_job_stalled_by_a_killed_worker_can_be_retried(self):
+        document, version, job = self.make_version()
+        IngestionJob.objects.filter(id=job.id).update(
+            status=IngestionJob.Status.PROCESSING, started_at=timezone.now() - timedelta(minutes=10), attempts=1)
+        detail = self.client.get(reverse("document-detail", kwargs={"document_id": document.id}))
+        self.assertTrue(detail.data["latest_version"]["can_retry"])
+        with patch("apps.documents.services.process_document_version.delay") as delay:
+            with self.captureOnCommitCallbacks(execute=True):
+                response = self.client.post(reverse("document-retry", kwargs={"document_id": document.id}))
+        self.assertEqual(response.status_code, 202, response.data)
+        delay.assert_called_once_with(str(job.id))
+        with patch("apps.documents.tasks.get_provider", return_value=FakeProvider()):
+            result = process_document_version.run(str(job.id))
+        self.assertEqual(result["status"], "succeeded")
+        document.refresh_from_db()
+        self.assertEqual(document.active_version_id, version.id)
 
 
 class IngestionTaskTests(DocumentTestCase):

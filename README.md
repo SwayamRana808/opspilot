@@ -234,7 +234,7 @@ docker compose down       # stops and removes containers; your database and uplo
 
 | Suite | Count | What it covers | Command |
 |---|---:|---|---|
-| Backend (pytest + Django, real PostgreSQL/pgvector) | 64 | Auth/session/CSRF flows, workspace isolation, upload validation, ingestion and versioning, retrieval, citation validation, abstention, provider adapters (retry, errors, schema), evaluation runner | `docker compose run --rm --no-deps backend sh -c "python -m pip install --user --no-cache-dir -r requirements-test.lock.txt && python -m pytest -q"` |
+| Backend (pytest + Django, real PostgreSQL/pgvector) | 70 | Auth/session/CSRF flows, workspace isolation, upload validation, ingestion and versioning, retrieval, citation validation, abstention, provider adapters (retry, errors, schema), evaluation runner | `docker compose run --rm --no-deps backend sh -c "python -m pip install --user --no-cache-dir -r requirements-test.lock.txt && python -m pytest -q"` |
 | Frontend (Node test runner) | 9 | Same-origin API proxy: path mapping, cookie and CSRF forwarding, `Set-Cookie` relay, errors | `docker compose exec frontend npm test` |
 | Frontend static checks | — | ESLint, TypeScript | `docker compose exec frontend npm run lint` / `npm run typecheck` |
 
@@ -272,7 +272,7 @@ Six questions are a smoke validation, not a benchmark.
 
 ### 4. Automated tests
 
-64 backend and 9 frontend tests with mocked providers, described [above](#testing).
+70 backend and 9 frontend tests with mocked providers, described [above](#testing).
 
 ## Limitations
 

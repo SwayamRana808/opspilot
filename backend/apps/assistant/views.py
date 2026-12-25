@@ -1,6 +1,7 @@
 import uuid
 
 from django.conf import settings
+from django.db.models import OuterRef, Subquery
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
@@ -34,10 +35,11 @@ class ConversationListCreateView(APIView):
 
     def get(self, request, slug):
         workspace = accessible_workspace(request.user, slug)
-        rows = scoped_conversations(request.user).filter(workspace=workspace)
+        newest_message = Message.objects.filter(conversation=OuterRef("pk")).order_by("-created_at").values("content")[:1]
+        rows = scoped_conversations(request.user).filter(workspace=workspace).annotate(last_message=Subquery(newest_message))
         return Response([
             {"id": str(row.id), "title": row.title, "created_at": row.created_at.isoformat(), "updated_at": row.updated_at.isoformat(),
-             "last_message": row.messages.order_by("-created_at").values_list("content", flat=True).first() or ""}
+             "last_message": row.last_message or ""}
             for row in rows[:100]
         ])
 
@@ -101,8 +103,9 @@ class AskView(APIView):
         question = serializer.validated_data["question"]
         user_message = Message.objects.create(conversation=conversation, role=Message.Role.USER, content=question)
         if not conversation.title:
-            conversation.title = question[:157] + ("..." if len(question) > 160 else "")
-            conversation.save(update_fields=("title", "updated_at"))
+            conversation.title = question if len(question) <= 160 else question[:157] + "..."
+        # Every question updates updated_at, so the list shows this conversation first.
+        conversation.save(update_fields=("title", "updated_at"))
         provider = None
         request_id = uuid.uuid4()
         try:

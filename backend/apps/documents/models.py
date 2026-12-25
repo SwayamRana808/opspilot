@@ -1,7 +1,9 @@
 import uuid
+from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 from pgvector.django import VectorField
 
 from apps.workspaces.models import Workspace
@@ -90,6 +92,16 @@ class IngestionJob(models.Model):
             condition=models.Q(status__in=("queued", "processing", "succeeded", "failed")),
             name="ingestion_job_valid_status",
         )]
+
+    @property
+    def can_retry(self) -> bool:
+        if self.status in {self.Status.FAILED, self.Status.QUEUED}:
+            return True
+        # A killed worker leaves its job in "processing". Tasks are limited to 5 minutes, so after
+        # 10 minutes (the same limit as in process_document_version) nobody is working on it.
+        return self.status == self.Status.PROCESSING and (
+            self.started_at is None or timezone.now() - self.started_at >= timedelta(minutes=10)
+        )
 
 
 class Chunk(models.Model):
